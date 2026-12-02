@@ -1,0 +1,149 @@
+/* SECTION 01 — Component styles */
+@import url("./shell.css");
+@import url("./table.css");
+/* END SECTION 01 — Component styles */
+
+/* SECTION 02 — Design tokens and text */
+:root {
+  --background: #f5f6f8;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --ink: #182920;
+  --muted: #68756d;
+  --line: #e2e6e3;
+  --accent: #235f43;
+  --accent-light: #edf5f0;
+  --hover: #f3f5f5;
+  --danger: #a13f3c;
+  --radius: 8px;
+  --sidebar-width: 248px;
+  --header-height: 60px;
+  --content-width: 1460px;
+  font: 87.5%/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.82rem; line-height: 1.2; font-weight: 660; letter-spacing: -.035em; }
+h2 { font-size: 1.14rem; font-weight: 650; letter-spacing: -.012em; }
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button, select, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 2px solid #3d8962; outline-offset: 2px; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ui-icon { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.chevron { flex: none; width: 6px; height: 6px; border-right: 1.4px solid; border-bottom: 1.4px solid; transform: translateY(-2px) rotate(45deg); }
+details[open] > summary > .chevron { transform: translateY(1px) rotate(225deg); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* END SECTION 02 — Design tokens and text */
+
+/* SECTION 03 — Panels, forms, and buttons */
+.page-intro { margin-bottom: 16px; }
+.page-intro p { max-width: 66ch; }
+.panel, .metric { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel { margin-bottom: 14px; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 15px; }
+.filters { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.filters label { min-width: 0; display: grid; gap: 4px; font-size: .86rem; font-weight: 560; }
+.filters input, .filters select, .page-size select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 33px;
+  border-radius: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background-color: var(--surface);
+}
+.filters input[type=search] { width: min(210px, 100%); }
+.button, .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 33px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 560;
+}
+.icon-button { width: 33px; padding: 0; }
+.button:not(:disabled):hover, .icon-button:hover { background: var(--hover); }
+.button-primary, .button-primary:not(:disabled):hover { background: var(--accent); border-color: var(--accent); color: white; }
+.button-primary:not(:disabled):hover { filter: brightness(.92); }
+.text-link { color: var(--accent); font-weight: 620; }
+.text-link:hover { text-decoration: underline; }
+.filter-feedback { min-width: 0; color: var(--muted); font-size: .86rem; }
+.filter-feedback.is-error { color: var(--danger); }
+.module-help { margin: 0 0 12px; font-size: .9rem; }
+.module-help > summary { color: var(--accent); width: fit-content; }
+.module-help > summary::before { content: "＋"; margin-inline-end: 5px; }
+.module-help[open] > summary::before { content: "−"; }
+.reference-list { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-inline-start: 20px; margin: 6px 0 0; }
+/* END SECTION 03 — Panels, forms, and buttons */
+
+/* SECTION 04 — Dropdowns and integrity dialog */
+.header-menu, .period-menu { position: relative; }
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.menu-trigger:hover { background: var(--hover); }
+.demo-trigger { border-color: var(--line); color: var(--accent); font-size: .86rem; font-weight: 620; }
+.demo-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.demo-menu[data-state="error"] .demo-trigger { color: var(--danger); }
+.demo-menu[data-state="empty"] .demo-trigger { color: var(--muted); }
+.profile-avatar { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--accent-light); color: var(--accent); }
+.profile-name { font-size: .86rem; }
+.dropdown {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 175px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #18292018;
+}
+.dropdown > button, .dropdown > a, .dropdown-actions > button, .demo-integrity-section > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 7px 8px;
+}
+.dropdown button:not(:disabled):hover, .dropdown a:hover { background: var(--hover); }
+.demo-dropdown { width: min(252px, calc(100vw - 70px)); max-height: calc(100dvh - var(--header-height) - 12px); overflow: auto; }
+.menu-title { font-weight: 650; padding: 2px 8px; }
+.demo-dropdown [role=status] { padding: 1px 8px 5px; color: var(--muted); font-size: .86rem; }
+.demo-integrity-section { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 5px; }
+.validation-dialog { max-width: min(500px, calc(100vw - 28px)); max-height: 86dvh; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.validation-dialog::backdrop { background: #18292063; }
+.validation-dialog header { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.validation-dialog ul { margin-bottom: 0; padding-inline-start: 22px; }
+.validation-dialog li { padding: 3px 0; }
+.validation-pass { color: var(--accent); }
+.validation-fail { color: var(--danger); }
+/* END SECTION 04 — Dropdowns and integrity dialog */

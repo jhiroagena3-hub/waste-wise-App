@@ -1,0 +1,89 @@
+/* SECTION 01 — Toolbar, cards, and layout widths */
+.module-fin-01 { --metric-height: 88px; --chart-height: 224px; --table-min-width: 38rem; }
+.finance-overview .overview-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-bottom: 13px; }
+.date-trigger { gap: 9px; }
+.date-trigger span[data-icon] { color: var(--muted); }
+.date-trigger .chevron { margin-left: 3px; }
+.period-dropdown { width: min(292px, calc(100vw - 35px)); z-index: 3; }
+.custom-period { border-top: 1px solid var(--line); margin: 4px 3px 0; padding: 8px 3px 4px; }
+.custom-period .filter-feedback.is-error { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; flex-basis: 100%; }
+.metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 13px; }
+.metric { display: flex; justify-content: space-between; align-items: start; gap: 7px; min-height: var(--metric-height); padding: 13px 13px 11px; }
+.metric-label { color: var(--muted); font-size: .9rem; }
+.metric-value { display: block; margin-top: 4px; font-size: clamp(1.6rem, 2.1vw, 2rem); line-height: 1.15; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 6px; background: #f0f4f1; color: var(--accent); }
+.metric:nth-child(2) .metric-icon { color: #486174; background: #eef2f6; }
+.metric-value.is-positive { color: var(--accent); }
+.metric-value.is-negative { color: var(--danger); }
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 13px; }
+.breakdown-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.finance-overview .panel-header strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
+/* END SECTION 01 — Toolbar, cards, and layout widths */
+
+/* SECTION 02 — Details and balances */
+.detail-panel .panel-header { padding-bottom: 6px; }
+.detail-list { display: grid; gap: 0; margin: 0 15px 8px; }
+.detail-list div, .balance-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.detail-list div + div, .balance-row + .balance-row { border-top: 1px solid #edf0ee; }
+.detail-list dt { color: var(--muted); }
+.detail-list dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 580; text-align: right; }
+.balance-block { border-top: 1px solid var(--line); padding: 9px 15px 11px; }
+.balance-block h2 { margin-bottom: 3px; }
+.balance-row strong { font-variant-numeric: tabular-nums; }
+/* END SECTION 02 — Details and balances */
+
+/* SECTION 03 — Charts, tooltips, and accessible data lists */
+.chart-panel { --series-revenue: #367a56; --series-cost: #8299ad; --series-income: #c99b58; }
+.chart-currency { color: var(--muted); font-size: .8rem; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 15px; padding: 0 15px; margin: 0 0 2px; list-style: none; font-size: .82rem; color: #4d5a52; }
+.chart-legend li { display: flex; align-items: center; gap: 5px; }
+.chart-legend span { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--series-color); }
+.series-revenue { --series-color: var(--series-revenue); }
+.series-cost { --series-color: var(--series-cost); }
+.series-income { --series-color: var(--series-income); }
+.performance-figure { position: relative; min-width: 0; margin: 0 10px 6px; }
+.performance-figure svg { display: block; width: 100%; height: var(--chart-height); }
+.chart-grid { stroke: #e8ece9; stroke-width: 1; }
+.chart-zero { stroke: #cbd6cf; }
+.chart-tick { fill: #68756d; font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart-bar { fill: var(--series-color); transition: opacity .15s; }
+.chart-bar:hover, .chart-bar:focus { opacity: .7; outline: none; stroke: #182920; stroke-width: 1; }
+.chart-tooltip { position: absolute; z-index: 2; top: 2px; right: 8px; padding: 5px 8px; border-radius: 5px; color: #fff; background: #182920; font-size: .8rem; pointer-events: none; }
+.breakdown-content { padding: 0 15px 12px; }
+.breakdown-content .empty-state { padding-inline: 0; }
+.breakdown-list { display: grid; gap: 7px; list-style: none; padding: 0; margin: 0; }
+.breakdown-label { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; }
+.breakdown-label span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.breakdown-track { height: 5px; margin-top: 3px; border-radius: 2px; background: #edf0ee; }
+.breakdown-fill { display: block; height: 100%; border-radius: 2px; background: #5b876e; }
+[data-expenses] .breakdown-fill { background: #8ba0b3; }
+.breakdown-more { margin-top: 7px; }
+.breakdown-more summary { color: var(--accent); font-size: .84rem; width: fit-content; }
+.breakdown-more[open] summary { margin-bottom: 6px; }
+.recent-panel caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+/* END SECTION 03 — Charts, tooltips, and accessible data lists */
+
+/* SECTION 04 — Tablet and mobile dashboard */
+@media (max-width: 880px) {
+  .metric { padding: 11px; }
+}
+@media (max-width: 705px) {
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .overview-grid, .breakdown-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 575px) {
+  .overview-toolbar { position: relative; }
+  .overview-toolbar .period-menu { position: static; }
+  .overview-toolbar .period-dropdown { inset-inline: 0; width: auto; }
+}
+@media (max-width: 420px), (min-width: 1021px) and (max-width: 1160px) {
+  .metric { min-height: 80px; position: relative; display: block; }
+  .metric-label { padding-right: 19px; font-size: .85rem; }
+  .metric-icon { position: absolute; top: 9px; right: 9px; width: 19px; height: 19px; }
+  .metric-icon .ui-icon { width: 13px; height: 13px; }
+  .metric-value { font-size: 1.57rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-bar { transition: none; }
+}
+/* END SECTION 04 — Tablet and mobile dashboard */

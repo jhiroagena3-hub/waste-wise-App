@@ -1,0 +1,138 @@
+/* SECTION 01 — Header button, icon, and unread count */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-notifications {
+  position: relative;
+}
+
+.header-notification-trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+
+.header-notification-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.notification-bell {
+  position: relative;
+  width: 15px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 9px 9px 3px 3px;
+}
+
+.notification-bell::after {
+  position: absolute;
+  inset: auto 4px -5px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  border-radius: 50%;
+}
+
+.notification-unread-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  padding: 1px 4px;
+  border-radius: 20px;
+  background: var(--green-dark);
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+/* END SECTION 01 — Header button, icon, and unread count */
+
+/* SECTION 02 — Panel, filters, and notification rows */
+.notification-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(65vh, 440px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 8px 24px #0002;
+  overflow-wrap: anywhere;
+}
+
+.notification-heading,
+.notification-filters,
+.notification-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notification-heading {
+  justify-content: space-between;
+}
+
+.notification-panel button {
+  padding: 4px 8px;
+  white-space: normal;
+}
+
+.notification-filters button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.notification-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.notification-row {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.notification-row.is-unread {
+  background: var(--green-light);
+}
+
+.notification-heading button:disabled {
+  opacity: 0.5;
+}
+
+[data-notification-feedback]:empty {
+  display: none;
+}
+/* END SECTION 02 — Panel, filters, and notification rows */
+
+/* SECTION 03 — Phone panel positioning */
+@media (max-width: 650px) {
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .notification-panel {
+    position: fixed;
+    top: 60px;
+    right: 12px;
+  }
+}
+/* END SECTION 03 — Phone panel positioning */

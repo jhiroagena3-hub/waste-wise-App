@@ -1,0 +1,15 @@
+ECOSCAN BY WASTEWISE
+===================
+
+Open index.html in your browser. No server or package installation
+is required just to preview the app.
+
+Read ../README.md for the file guide, editing steps, and tests.
+Each folder in modules/ also has a short README.md.
+
+Edit the HTML in modules/ or shared/. From the project root, run
+node ecoscan-starter/build.js to refresh index.html after HTML edits.
+For CSS and browser JavaScript edits, save and refresh the browser.
+
+Use the same browser, profile, and address to access saved demo data.
+See the root README if your browser does not save data on file pages.

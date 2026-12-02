@@ -1,0 +1,19 @@
+<!-- SECTION 01 — Poll question, voting, and results -->
+<template id="community-poll-template">
+  <section class="community-poll">
+    <h3 data-poll-question></h3>
+    <p class="muted small" data-poll-schedule></p>
+    <p class="muted small" data-poll-demo hidden></p>
+    <form data-poll-form>
+      <fieldset>
+        <legend class="sr-only">Choose one answer</legend>
+        <div class="poll-options" data-poll-options></div>
+      </fieldset>
+      <button type="submit" class="primary" data-poll-vote>Vote</button>
+    </form>
+    <p class="muted small" data-poll-selection></p>
+    <p class="muted small" data-poll-feedback role="status"></p>
+    <ul class="poll-results" aria-label="Poll results" data-poll-results></ul>
+  </section>
+</template>
+<!-- END SECTION 01 — Poll question, voting, and results -->

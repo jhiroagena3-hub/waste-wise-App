@@ -1,0 +1,9 @@
+/* SECTION 01 — Cleanup card width */
+#cleanups {
+  --content-card-width: 820px; /* Maximum width of the event and proposal cards */
+}
+
+:where(#cleanups) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Cleanup card width */

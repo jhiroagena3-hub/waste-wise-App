@@ -1,0 +1,65 @@
+/* SECTION 01 — Dialog size and viewport */
+.camera-dialog {
+  --camera-dialog-width: 600px; /* Maximum width on wide screens */
+  --camera-preview-height: 54dvh; /* Keep the preview within a phone screen */
+  width: min(var(--camera-dialog-width), calc(100% - 16px));
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--text);
+  background: var(--paper);
+}
+.camera-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.camera-dialog::backdrop {
+  background: #20342a80;
+}
+/* END SECTION 01 — Dialog size and viewport */
+
+/* SECTION 02 — Live preview, review, and controls */
+.camera-header,
+.camera-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.camera-header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.camera-header h2 {
+  margin: 0;
+}
+.camera-actions {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.camera-actions button[aria-pressed="true"] {
+  background: var(--green-light);
+}
+.camera-body {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+.camera-body video,
+.camera-body img {
+  width: 100%;
+  max-height: 54vh;
+  max-height: var(--camera-preview-height);
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.camera-body [data-camera-status]:empty {
+  display: none;
+}
+/* END SECTION 02 — Live preview, review, and controls */

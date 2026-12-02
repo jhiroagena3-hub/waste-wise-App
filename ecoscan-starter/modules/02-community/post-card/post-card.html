@@ -1,0 +1,64 @@
+<!-- The feed copies this template once for each visible post. -->
+<template id="community-post-card">
+  <article class="panel post">
+    <header class="post-top">
+      <!-- SECTION 01 — Author Information -->
+      <div class="post-author">
+        <span class="avatar" data-post-avatar aria-hidden="true"></span>
+        <div>
+          <strong data-post-author></strong>
+          <small><span data-post-date></span> <span title="Intended for the public feed. This demo stores posts in this browser.">· Public</span></small>
+        </div>
+      </div>
+      <!-- Reserved for future menu actions. Keep hidden until there are actions to use. -->
+      <div class="post-menu" hidden data-post-menu>…</div>
+      <!-- END SECTION 01 — Author Information -->
+
+      <!-- SECTION 02 — Content Identification -->
+      <div class="post-identification">
+        <small data-post-type></small>
+        <span class="tag" data-post-status hidden></span>
+      </div>
+      <!-- END SECTION 02 — Content Identification -->
+    </header>
+
+    <!-- SECTION 03 — Main Content -->
+    <div class="post-content">
+      <h2 data-post-title hidden></h2>
+      <p class="post-text" data-post-text></p>
+      <div class="post-attachments" data-post-attachments hidden></div>
+    </div>
+    <!-- END SECTION 03 — Main Content -->
+
+    <!-- SECTION 04 — Content-Specific Information -->
+    <div data-post-details hidden></div>
+    <!-- END SECTION 04 — Content-Specific Information -->
+
+    <!-- SECTION 05 — Engagement Statistics -->
+    <ul class="post-statistics" aria-label="Engagement statistics">
+      <li data-post-support-count></li>
+      <li data-post-comment-count></li>
+      <li data-post-share-count hidden></li>
+    </ul>
+    <!-- END SECTION 05 — Engagement Statistics -->
+
+    <!-- SECTION 06 — Post Interactions -->
+    <div class="post-actions">
+      <button type="button" data-post-support aria-pressed="false">♡ Support</button>
+      <button type="button" data-post-comment aria-expanded="false">Comments</button>
+      <button type="button" data-post-share>Share</button>
+      <button class="post-bookmark" type="button" data-post-bookmark aria-pressed="false">Save</button>
+    </div>
+    <!-- END SECTION 06 — Post Interactions -->
+
+    <!-- SECTION 07 — Comments -->
+    <div class="comments" data-post-comments hidden>
+      <div data-post-comment-list></div>
+      <form class="comment-form">
+        <input placeholder="Write a comment…" aria-label="Write a comment" required>
+        <button class="outline" type="submit">Send</button>
+      </form>
+    </div>
+    <!-- END SECTION 07 — Comments -->
+  </article>
+</template>

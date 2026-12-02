@@ -1,0 +1,5 @@
+/* SECTION 01 — Operational Profitability table width */
+.module-fin-11 {
+  --table-min-width: 76rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Operational Profitability table width */

@@ -1,0 +1,55 @@
+/* SECTION 01 — Bookmark and selected state */
+.post-bookmark::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: 4px;
+  width: 9px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  vertical-align: -1px;
+}
+
+:where(#feed) .post-actions {
+  flex-wrap: wrap;
+}
+
+:where(#feed) .post-actions .post-bookmark {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+:where(#feed) .post-actions .post-bookmark[aria-pressed="true"] {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+/* END SECTION 01 — Bookmark and selected state */
+
+/* SECTION 02 — Compact personal post lists */
+.personal-filter {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.personal-post-list {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  overflow-wrap: anywhere;
+}
+
+.personal-post-list article {
+  padding: 14px;
+}
+
+.personal-post-list p + p {
+  margin-top: 4px;
+}
+
+.personal-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+/* END SECTION 02 — Compact personal post lists */

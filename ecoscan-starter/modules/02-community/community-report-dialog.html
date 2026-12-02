@@ -1,0 +1,90 @@
+<dialog class="report-dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+  <!-- SECTION 01 — Title and close button -->
+  <div class="report-dialog-header">
+    <h2 id="report-dialog-title">Create waste report</h2>
+    <button type="button" class="outline" data-close-report>Close</button>
+  </div>
+  <!-- END SECTION 01 — Title and close button -->
+
+  <form id="report-form">
+    <div class="report-dialog-form">
+      <!-- SECTION 02 — Profile and report fields -->
+      <div class="report-dialog-profile">
+        <span class="avatar green" aria-hidden="true" data-report-profile-avatar>G</span>
+        <div>
+          <strong data-report-profile-name>Guest</strong>
+          <small>Community member</small>
+        </div>
+      </div>
+
+      <div class="report-description">
+        <label for="report-text">Share a waste concern</label>
+        <textarea id="report-text" placeholder="What waste issue did you notice?"
+          required rows="3" autofocus></textarea>
+      </div>
+
+      <div class="report-form-fields">
+        <label>
+          Waste type
+          <select id="report-type">
+            <option>Mixed waste</option>
+            <option>Food waste</option>
+            <option>Recyclables</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <!-- END SECTION 02 — Profile and report fields -->
+
+      <!-- SECTION 03 — Compact location summary -->
+      <div class="report-location-summary">
+        <span data-location-summary>No location selected</span>
+        <button type="button" class="outline" data-location-open aria-haspopup="dialog" aria-controls="waste-location-dialog" aria-describedby="report-location-help">Use my location</button>
+        <span class="sr-only" id="report-location-help">Review the waste location before adding it to your report. If no location is selected, opening the picker starts a one-time GPS lookup.</span>
+      </div>
+      <!-- END SECTION 03 — Compact location summary -->
+
+      <!-- SECTION 04 — Camera evidence, feedback, and publishing -->
+      <div class="report-attachment-row">
+        <button type="button" class="outline" data-report-camera-open aria-haspopup="dialog" aria-controls="report-camera-dialog" aria-describedby="report-photo-required">
+          <span aria-hidden="true">📷</span> Take Photo
+        </button>
+        <span class="muted small" id="report-photo-required">Camera photo required</span>
+      </div>
+      <div class="report-photo-row" data-report-photo-row hidden>
+        <button type="button" data-photo-open aria-label="View full attached image" aria-haspopup="dialog" aria-controls="report-photo-dialog">
+          <img alt="" id="photo-preview">
+        </button>
+        <div class="report-photo-details">
+          <time class="muted small" data-photo-time></time>
+          <div class="report-attachment-row">
+            <button type="button" class="outline" data-photo-retake aria-haspopup="dialog" aria-controls="report-camera-dialog">Retake Photo</button>
+            <button type="button" class="outline" data-photo-remove>Remove Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="report-dialog-footer">
+      <p class="report-form-message" id="report-form-message" role="status"></p>
+      <p class="muted small" id="report-publish-requirements" data-report-requirements></p>
+      <div class="report-dialog-actions">
+        <button class="primary" type="submit" disabled aria-describedby="report-publish-requirements">Publish report</button>
+        <button class="report-discard-button" type="button" data-discard-report>Discard draft</button>
+      </div>
+    </footer>
+    <!-- END SECTION 04 — Camera evidence, feedback, and publishing -->
+  </form>
+</dialog>
+
+<!-- INCLUDE: shared/location/location-picker.html -->
+<!-- INCLUDE: shared/camera/camera.html -->
+
+<dialog class="report-dialog report-photo-dialog" id="report-photo-dialog" aria-labelledby="report-photo-title">
+  <!-- SECTION 01 — Full attached image -->
+  <header class="report-dialog-header">
+    <h2 id="report-photo-title">Attached photo</h2>
+    <button type="button" class="outline" data-photo-close>Close</button>
+  </header>
+  <div class="report-dialog-form"><img data-photo-full alt="Full attached photo"></div>
+  <!-- END SECTION 01 — Full attached image -->
+</dialog>

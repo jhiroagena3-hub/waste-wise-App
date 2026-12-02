@@ -1,0 +1,17 @@
+<dialog class="report-dialog duplicate-warning-dialog" id="duplicate-warning-dialog" aria-labelledby="duplicate-warning-title">
+  <!-- SECTION 01 — Warning and cancel action -->
+  <div class="report-dialog-header">
+    <h2 id="duplicate-warning-title">Possible duplicate report</h2>
+    <form method="dialog"><button class="outline" autofocus>Keep editing</button></form>
+  </div>
+  <!-- END SECTION 01 — Warning and cancel action -->
+
+  <div class="report-dialog-form">
+    <!-- SECTION 02 — Similar reports and separate submission -->
+    <p class="muted small">Nearby reports in the same category may describe the same issue. Review them or continue with your own report.</p>
+    <div class="duplicate-report-list" data-duplicate-results></div>
+    <p class="muted small" role="status" data-duplicate-feedback></p>
+    <button type="button" class="primary" data-duplicate-continue>Continue with a separate report</button>
+    <!-- END SECTION 02 — Similar reports and separate submission -->
+  </div>
+</dialog>

@@ -1,0 +1,23 @@
+/* SECTION 01 — Directory card width */
+#bins {
+  --content-card-width: 820px; /* Maximum width of the search and results card */
+}
+
+:where(#bins) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Directory card width */
+
+/* SECTION 02 — Bin result rows */
+:where(#bins) .bin-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:18px 0;
+  gap:10px;
+}
+:where(#bins) .bin-row small {
+  display:block;
+}
+/* END SECTION 02 — Bin result rows */

@@ -1,0 +1,42 @@
+<dialog class="report-dialog location-component location-selector" id="waste-location-dialog" aria-labelledby="waste-location-title">
+  <!-- SECTION 01 — Location dialog header -->
+  <header class="report-dialog-header">
+    <h2 id="waste-location-title">Use my location</h2>
+    <button type="button" class="outline" data-location-cancel>Cancel</button>
+  </header>
+  <!-- END SECTION 01 — Location dialog header -->
+
+  <!-- SECTION 02 — GPS, map, and manual location entry -->
+  <div class="report-dialog-form">
+    <div class="location-buttons">
+      <button type="button" class="outline" data-location-gps hidden>Retry current location</button>
+      <button type="button" class="outline" data-location-precise hidden>High accuracy</button>
+    </div>
+    <p class="location-help" role="status" data-location-status>Review the selected waste site or move the pin before confirming.</p>
+    <button type="button" class="outline" data-location-show-map hidden>Retry map</button>
+    <p class="location-help" role="status" data-location-map-status hidden></p>
+    <div class="location-map" role="region" aria-label="Choose the waste location on the map" data-location-map hidden></div>
+    <p class="muted small">Tap the map or drag the pin. The location you confirm will appear on the report.</p>
+    <label>Location description
+      <input id="report-location" placeholder="e.g. Barangay, city, or nearby landmark" autocomplete="off" required>
+    </label>
+    <details data-location-editor>
+      <summary>Advanced: manual coordinates</summary>
+      <div class="location-coordinate-grid">
+        <label>Latitude (−90 to 90)
+          <input type="text" inputmode="decimal" autocomplete="off" data-location-latitude>
+        </label>
+        <label>Longitude (−180 to 180)
+          <input type="text" inputmode="decimal" autocomplete="off" data-location-longitude>
+        </label>
+      </div>
+    </details>
+  </div>
+  <!-- END SECTION 02 — GPS, map, and manual location entry -->
+
+  <!-- SECTION 03 — Confirm location -->
+  <footer class="report-dialog-footer">
+    <button type="button" class="primary" data-location-confirm>Confirm location</button>
+  </footer>
+  <!-- END SECTION 03 — Confirm location -->
+</dialog>

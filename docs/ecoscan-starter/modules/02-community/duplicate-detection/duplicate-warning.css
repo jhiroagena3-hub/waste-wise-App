@@ -1,0 +1,30 @@
+/* SECTION 01 — Compact duplicate warning */
+:where(#feed) .duplicate-warning-dialog {
+  --report-dialog-width: 480px;
+}
+
+.duplicate-report-list {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.duplicate-report-list article {
+  padding: 10px;
+}
+
+.duplicate-report-list article > * + * {
+  margin-top: 6px;
+}
+
+[data-duplicate-feedback]:empty {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  :where(#feed) .duplicate-warning-dialog {
+    height: auto;
+    max-height: calc(100dvh - 12px);
+  }
+}
+/* END SECTION 01 — Compact duplicate warning */

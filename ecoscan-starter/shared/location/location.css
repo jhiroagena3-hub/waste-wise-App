@@ -1,0 +1,265 @@
+/* SECTION 01 — Shared location settings and fields */
+.location-component {
+  --location-gap: 10px;       /* Space between fields and buttons */
+  --location-map-height: 280px; /* Map height on larger screens */
+
+  min-width: 0;
+  color: var(--text);
+}
+
+.location-component .location-help {
+  margin-block: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.location-picker {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.location-picker legend,
+.location-picker summary {
+  font-weight: bold;
+  color: var(--green);
+}
+
+.location-picker summary {
+  cursor: pointer;
+}
+
+.location-coordinate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--location-gap);
+  margin-block: var(--location-gap);
+}
+
+.location-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--location-gap);
+}
+
+.location-component .primary,
+.location-component .outline {
+  white-space: normal;
+}
+/* END SECTION 01 — Shared location settings and fields */
+
+/* SECTION 02 — Map and waste pin colors */
+.location-component {
+  --location-pin-fill: var(--green); /* Waste site selected in the GPS picker */
+  --pin-reported: #ad2c35;
+  --pin-verified: #245ba3;
+  --pin-scheduled: #a64b08;
+  --pin-in-progress: #7340a1;
+  --pin-resolved: #23704e;
+  --pin-neutral: #546269; /* Legacy or unrecognized status */
+}
+
+.location-component .location-map {
+  isolation: isolate;
+  height: var(--location-map-height);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.location-component :is(.location-pin--reported, [data-location-tone="reported"]) {
+  --location-pin-fill: var(--pin-reported);
+}
+
+.location-component :is(.location-pin--verified, [data-location-tone="verified"]) {
+  --location-pin-fill: var(--pin-verified);
+}
+
+.location-component :is(.location-pin--scheduled, [data-location-tone="scheduled"]) {
+  --location-pin-fill: var(--pin-scheduled);
+}
+
+.location-component :is(.location-pin--in-progress, [data-location-tone="in-progress"]) {
+  --location-pin-fill: var(--pin-in-progress);
+}
+
+.location-component :is(.location-pin--resolved, [data-location-tone="resolved"]) {
+  --location-pin-fill: var(--pin-resolved);
+}
+
+.location-component :is(.location-pin--neutral, [data-location-tone="neutral"]) {
+  --location-pin-fill: var(--pin-neutral);
+}
+
+/* Rotate the colored body to give the pin a pointed tip. */
+.location-map-pin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  background: var(--location-pin-fill);
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  box-shadow: 0 1px 4px #0008;
+  transform: rotate(-45deg);
+  box-sizing: border-box;
+}
+
+/* The small white waste-bin symbol is drawn with a lid and a bin outline. */
+.location-pin-symbol {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  width: 10px;
+  height: 11px;
+  border: 2px solid white;
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+}
+
+.location-pin-symbol::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 14px;
+  border-top: 2px solid white;
+}
+
+.location-pin-symbol::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 1px;
+  width: 4px;
+  border-top: 2px solid white;
+}
+/* END SECTION 02 — Map and waste pin colors */
+
+/* SECTION 03 — Report details, map size, and navigation actions */
+.location-viewer {
+  --location-viewer-width: 960px; /* Maximum width of the regular dialog */
+  --location-viewer-map-height: clamp(255px, 56dvh, 550px);
+
+  width: min(var(--location-viewer-width), calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.location-viewer::backdrop {
+  background: #20342a80;
+}
+
+.location-viewer-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--location-gap);
+}
+
+.location-viewer-place {
+  margin-block-start: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.location-viewer-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-block: 8px 12px;
+}
+
+.location-viewer-facts div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.location-viewer-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.location-viewer-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.location-viewer-facts [data-location-tone] {
+  background: var(--location-pin-fill);
+  color: white;
+}
+
+.location-viewer .location-map {
+  height: var(--location-viewer-map-height);
+}
+
+.location-viewer-actions {
+  display: grid;
+  gap: var(--location-gap);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.location-viewer-actions [data-location-copy-status]:empty {
+  display: none;
+}
+
+.location-viewer button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+/* END SECTION 03 — Report details, map size, and navigation actions */
+
+/* SECTION 04 — Phone layout */
+@media (max-width: 480px) {
+  .location-component {
+    --location-map-height: 220px;
+  }
+
+  .location-coordinate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-viewer {
+    --location-viewer-map-height: clamp(255px, 48dvh, 460px);
+    padding: 12px;
+  }
+}
+/* END SECTION 04 — Phone layout */
+
+/* SECTION 05 — Fullscreen map */
+.location-viewer.is-fullscreen[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--location-gap);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.location-viewer.is-fullscreen .location-map {
+  flex: 1;
+  min-height: 0;
+}
+
+.location-viewer.is-fullscreen :is(.location-viewer-details, .location-viewer-actions) {
+  display: none;
+}
+/* END SECTION 05 — Fullscreen map */

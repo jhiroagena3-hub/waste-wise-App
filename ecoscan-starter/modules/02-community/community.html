@@ -1,0 +1,93 @@
+<section class="page" id="feed">
+  <div class="feed-layout">
+    <div class="feed-main" role="region" aria-labelledby="community-feed-heading" tabindex="0">
+      <!-- SECTION 01 — Page heading -->
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR COMMUNITY</p>
+          <h1 id="community-feed-heading">Community feed</h1>
+          <p>See what's happening. Be part of the solution.</p>
+        </div>
+      </div>
+      <!-- END SECTION 01 — Page heading -->
+
+      <!-- SECTION 02 — Compact composer and report popup -->
+      <!-- INCLUDE: modules/02-community/community-composer.html -->
+      <!-- INCLUDE: modules/02-community/community-report-dialog.html -->
+      <!-- INCLUDE: modules/02-community/duplicate-detection/duplicate-warning.html -->
+      <!-- INCLUDE: modules/02-community/my-reports/my-reports.html -->
+      <!-- END SECTION 02 — Compact composer and report popup -->
+
+      <!-- SECTION 03 — Feed filters -->
+      <!-- INCLUDE: modules/02-community/community-feed-filters.html -->
+      <!-- END SECTION 03 — Feed filters -->
+
+      <!-- SECTION 04 — Report list -->
+      <!-- community.js draws report cards here. -->
+      <div aria-live="polite" id="posts">
+      </div>
+      <!-- INCLUDE: modules/02-community/post-card/post-card.html -->
+      <!-- INCLUDE: modules/02-community/community-polls/community-polls.html -->
+      <!-- INCLUDE: modules/02-community/report-tracking/report-tracking.html -->
+      <!-- INCLUDE: shared/location/location-viewer.html -->
+      <!-- END SECTION 04 — Report list -->
+    </div>
+
+    <!-- SECTION 05 — Community information cards -->
+    <aside class="feed-side">
+     <div class="panel side-card">
+      <div class="community-action-buttons">
+       <button class="outline" id="open-my-reports" type="button" aria-haspopup="dialog" aria-controls="my-reports-dialog">My Reports</button>
+       <button class="primary" id="new-report" type="button" data-open-report aria-haspopup="dialog" aria-controls="report-dialog">+ Create report</button>
+      </div>
+      <p class="eyebrow">
+       COMMUNITY ACTION
+      </p>
+      <h2>
+       Every report matters.
+      </h2>
+      <p>
+       Help identify waste hotspots so cleanup efforts can be coordinated.
+      </p>
+      <div class="steps">
+       <span>
+        <i>
+         1
+        </i>
+        Report a concern
+       </span>
+       <span>
+        <i>
+         2
+        </i>
+        Review the issue
+       </span>
+       <span>
+        <i>
+         3
+        </i>
+        Coordinate a cleanup
+       </span>
+      </div>
+     </div>
+     <div class="panel side-card">
+      <p class="eyebrow">
+       UPCOMING · SAMPLE
+      </p>
+      <h2>
+       Join a cleanup
+      </h2>
+      <p>
+       Discover volunteer opportunities and help keep public spaces clean.
+      </p>
+      <button class="outline" data-page="cleanups">
+       Explore activities →
+      </button>
+     </div>
+     <p class="muted small">
+      This is a local prototype. Example posts and figures are fictional. Reports are not sent to Wastewise.
+     </p>
+    </aside>
+    <!-- END SECTION 05 — Community information cards -->
+  </div>
+</section>

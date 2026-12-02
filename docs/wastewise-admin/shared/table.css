@@ -1,0 +1,54 @@
+/* SECTION 01 — Table controls and subviews */
+.record-panel > .panel-header { border-bottom: 1px solid var(--line); }
+.record-controls { display: flex; gap: 8px 14px; flex-wrap: wrap; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.table-period { padding: 0; }
+.table-period .filter-feedback { align-self: center; }
+.record-search { flex: 1 1 auto; }
+.record-search .search-label { position: relative; }
+.record-search .search-label .ui-icon { position: absolute; left: 7px; bottom: 8px; color: var(--muted); }
+.record-search input[type=search] { padding-left: 28px; }
+.view-switcher { display: flex; flex-wrap: wrap; gap: 3px; padding: 7px 14px 0; }
+.view-switcher .button { background: transparent; border-color: transparent; color: var(--muted); border-radius: 0; border-bottom: 2px solid transparent; }
+.view-switcher .button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 640; }
+/* END SECTION 01 — Table controls and subviews */
+
+/* SECTION 02 — Scroll, sticky headings, fit, and status colors */
+.table-wrap { overflow: auto; }
+.record-region { max-height: min(57dvh, 560px); scrollbar-width: thin; }
+.table-wrap:focus-visible { outline-offset: -2px; }
+table { width: 100%; min-width: var(--table-min-width, 37rem); border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+caption { text-align: left; padding: 8px 14px; color: var(--muted); font-size: .84rem; }
+th, td { padding: 7px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid #edf0ee; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f8faf9; }
+thead th { background: #f5f7f6; color: #44534a; font-weight: 620; }
+.record-region thead th { position: sticky; top: 0; z-index: 1; border-bottom-color: var(--line); }
+th[scope="col"] { white-space: nowrap; }
+.amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.empty-state { padding: 16px 14px; color: var(--muted); font-size: .9rem; }
+.status { display: inline-block; white-space: nowrap; padding: 2px 7px; border-radius: 4px; background: #eef1f0; color: #42564d; font-size: .79rem; font-weight: 630; }
+.status[data-status="posted"], .status[data-status="active"], .status[data-status="paid"] { color: #235f43; background: #e7f3eb; }
+.status[data-status="pending-approval"], .status[data-status="partially-paid"] { color: #725117; background: #fff2d8; }
+.status[data-status="approved"] { color: #234e70; background: #e6f2fa; }
+.status[data-status="reversed"], .status[data-status^="overdue"] { color: #873e38; background: #faecea; }
+.table-action { min-height: 27px; }
+/* END SECTION 02 — Scroll, sticky headings, fit, and status colors */
+
+/* SECTION 03 — Record pagination */
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 7px 12px; flex-wrap: wrap; padding: 8px 14px; border-top: 1px solid var(--line); }
+.pagination > div { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.page-size { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: .86rem; }
+.page-size select { min-height: 30px; }
+.pagination .button { min-height: 30px; }
+/* END SECTION 03 — Record pagination */
+
+/* SECTION 04 — Visible date errors and narrow-screen inputs */
+.table-period .filter-feedback.is-error { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+@media (max-width: 420px) {
+  .record-controls, .pagination { padding-inline: 10px; }
+  .record-search { flex-basis: 100%; }
+  .record-search .search-label { flex: 1 1 145px; }
+  .record-search input[type=search] { width: 100%; }
+  .table-period input { min-width: 0; max-width: 122px; }
+}
+/* END SECTION 04 — Visible date errors and narrow-screen inputs */

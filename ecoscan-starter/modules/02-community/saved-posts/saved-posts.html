@@ -1,0 +1,25 @@
+<section class="page" id="saved-posts" hidden>
+  <!-- SECTION 01 — Saved posts heading and filters -->
+  <div class="page-heading">
+    <div>
+      <h1>Saved Posts</h1>
+      <p>Bookmarks for this browser profile.</p>
+    </div>
+    <button class="outline" type="button" data-page="feed">Back to feed</button>
+  </div>
+  <label class="personal-filter">
+    Filter saved posts
+    <select id="saved-posts-filter">
+      <option value="all">All saved</option>
+      <option value="waste-report">Reports</option>
+      <option value="cleanup">Cleanups</option>
+      <option value="campaign">Campaigns</option>
+      <option value="others">Others</option>
+    </select>
+  </label>
+  <!-- END SECTION 01 — Saved posts heading and filters -->
+
+  <!-- SECTION 02 — Saved post rows and empty state -->
+  <div class="personal-post-list" id="saved-posts-list" aria-live="polite"></div>
+  <!-- END SECTION 02 — Saved post rows and empty state -->
+</section>

@@ -1,0 +1,28 @@
+<dialog class="camera-dialog" id="report-camera-dialog" aria-labelledby="report-camera-title">
+  <!-- SECTION 01 — Header and camera safety -->
+  <header class="camera-header">
+    <h2 id="report-camera-title">Take a photo</h2>
+    <button type="button" class="outline" data-camera-close autofocus>Cancel</button>
+  </header>
+  <!-- END SECTION 01 — Header and camera safety -->
+
+  <!-- SECTION 02 — Live preview and still-photo review -->
+  <div class="camera-body">
+    <p class="muted small">Stay in a safe area. Keep faces, bystanders and private information out of the photo.</p>
+    <video data-camera-video aria-label="Live camera preview" autoplay muted playsinline hidden></video>
+    <img data-camera-review alt="New photo for review" hidden>
+    <p data-camera-status role="status"></p>
+  </div>
+  <!-- END SECTION 02 — Live preview and still-photo review -->
+
+  <!-- SECTION 03 — Camera and review controls -->
+  <footer class="camera-actions">
+    <button type="button" class="primary" data-camera-capture disabled>Capture photo</button>
+    <button type="button" class="outline" data-camera-switch hidden>Switch camera</button>
+    <button type="button" class="outline" data-camera-torch aria-pressed="false" hidden>Torch</button>
+    <button type="button" class="outline" data-camera-retry hidden>Try camera again</button>
+    <button type="button" class="outline" data-camera-retake hidden>Retake photo</button>
+    <button type="button" class="primary" data-camera-accept hidden>Use photo</button>
+  </footer>
+  <!-- END SECTION 03 — Camera and review controls -->
+</dialog>

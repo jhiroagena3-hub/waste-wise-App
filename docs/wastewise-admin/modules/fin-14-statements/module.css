@@ -1,0 +1,18 @@
+/* SECTION 01 — Financial Statements table width */
+.module-fin-14 {
+  --table-min-width: 55rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Financial Statements table width */
+
+/* SECTION 02 — Operating report links */
+.module-fin-14 .report-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 23px;
+  padding: 0 16px 16px;
+  margin: 0;
+  list-style: none;
+  color: var(--accent);
+}
+.module-fin-14 .report-links a { text-decoration: underline; }
+/* END SECTION 02 — Operating report links */

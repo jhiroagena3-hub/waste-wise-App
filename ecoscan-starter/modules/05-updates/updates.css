@@ -1,0 +1,9 @@
+/* SECTION 01 — Announcement card width */
+#updates {
+  --content-card-width: 820px; /* Maximum width of the announcement cards */
+}
+
+:where(#updates) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Announcement card width */

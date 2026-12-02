@@ -1,0 +1,46 @@
+/* SECTION 01 — Workspace dimensions */
+.layout {
+  --sidebar-width: 242px;         /* Left menu width on wide screens */
+  --sidebar-width-tablet: 210px;  /* Left menu width on medium screens */
+  --workspace-max-width: 1530px;  /* Maximum width of the entire workspace */
+
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  max-width: var(--workspace-max-width);
+  margin: auto;
+}
+/* END SECTION 01 — Workspace dimensions */
+
+/* SECTION 02 — Main content and footer */
+.layout > main {
+  padding:34px 34px 20px;
+  min-width:0;
+}
+
+.layout > main > footer {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:30px;
+}
+/* END SECTION 02 — Main content and footer */
+
+/* SECTION 03 — Tablet and phone layout */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns:var(--sidebar-width-tablet) minmax(0,1fr);
+  }
+  .layout > main {
+    padding:28px 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .layout {
+    display:block;
+  }
+
+  .layout > main {
+    padding:22px 14px;
+  }
+}
+/* END SECTION 03 — Tablet and phone layout */

@@ -1,0 +1,80 @@
+/* SECTION 01 — Compact filter bar and active color */
+:where(#feed) .community-feed-filters {
+  --feed-filter-gap: 4px; /* Space between primary filter buttons */
+  --feed-filter-active: var(--green); /* Background of the selected button */
+
+  min-width: 0;
+  margin-block: 10px 14px;
+}
+
+:where(#feed) .feed-filter-bar {
+  display: flex;
+  gap: var(--feed-filter-gap);
+  overflow-x: auto;
+  padding: 4px; /* Leave room for the keyboard focus outline. */
+}
+
+:where(#feed) .feed-filter-bar button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+:where(#feed) .feed-filter-bar button:hover {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+:where(#feed) .feed-filter-bar button[aria-pressed="true"] {
+  background: var(--feed-filter-active);
+  color: white;
+}
+
+:where(#feed) .feed-filter-bar button:focus-visible {
+  outline-offset: 1px;
+}
+/* END SECTION 01 — Compact filter bar and active color */
+
+/* SECTION 02 — Distance and status controls */
+:where(#feed) .feed-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: end;
+  padding: 4px;
+}
+
+:where(#feed) .feed-filter-options select {
+  width: auto;
+  padding: 8px 28px 8px 10px;
+  background: var(--paper);
+}
+
+:where(#feed) .feed-filter-options .outline {
+  white-space: normal;
+}
+
+:where(#feed) .feed-filter-options [role="status"] {
+  flex-basis: 100%;
+}
+
+:where(#feed) .feed-filter-options [role="status"]:empty {
+  display: none;
+}
+/* END SECTION 02 — Distance and status controls */
+
+/* SECTION 03 — Phone spacing */
+@media (max-width: 650px) {
+  :where(#feed) .feed-filter-bar button {
+    min-height: 44px;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+}
+/* END SECTION 03 — Phone spacing */

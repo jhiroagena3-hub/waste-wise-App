@@ -1,0 +1,23 @@
+<details class="header-notifications" id="header-notifications" name="personal-header">
+  <!-- SECTION 01 — Bell and unread count -->
+  <summary class="header-notification-trigger" aria-label="Notifications, 0 unread">
+    <span class="notification-bell" aria-hidden="true"></span>
+    <span class="notification-unread-count" data-notification-unread hidden>0</span>
+  </summary>
+  <!-- END SECTION 01 — Bell and unread count -->
+
+  <!-- SECTION 02 — Notification panel and filters -->
+  <section class="notification-panel" aria-label="Notifications">
+    <div class="notification-heading">
+      <h2>Notifications</h2>
+      <button class="outline" type="button" data-notification-read-all>Mark all as read</button>
+    </div>
+    <div class="notification-filters" role="group" aria-label="Filter notifications">
+      <button class="outline" type="button" data-notification-filter="all" aria-pressed="true">All</button>
+      <button class="outline" type="button" data-notification-filter="unread" aria-pressed="false">Unread</button>
+    </div>
+    <p class="muted small" role="status" data-notification-feedback></p>
+    <div class="notification-list" data-notification-list aria-live="polite"></div>
+  </section>
+  <!-- END SECTION 02 — Notification panel and filters -->
+</details>

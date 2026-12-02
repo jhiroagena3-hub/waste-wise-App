@@ -1,0 +1,46 @@
+<div class="community-feed-filters" id="community-feed-filters">
+  <!-- SECTION 01 — Primary filter labels and order -->
+  <div class="feed-filter-bar" role="group" aria-label="Community Feed filters">
+    <button type="button" data-feed-filter="all" aria-pressed="true" aria-controls="posts">All posts</button>
+    <button type="button" data-feed-filter="nearby" aria-pressed="false" aria-controls="posts">Nearby</button>
+    <button type="button" data-feed-filter="reports" aria-pressed="false" aria-controls="posts">Reports</button>
+    <button type="button" data-feed-filter="cleanups" aria-pressed="false" aria-controls="posts">Cleanups</button>
+    <button type="button" data-feed-filter="campaigns" aria-pressed="false" aria-controls="posts">Campaigns</button>
+  </div>
+  <!-- END SECTION 01 — Primary filter labels and order -->
+
+  <!-- SECTION 02 — Nearby distance options -->
+  <div class="feed-filter-options" id="nearby-report-filter" hidden>
+    <label>
+      Distance
+      <select>
+        <option value="">Any distance</option>
+        <option value="1">Within 1 km</option>
+        <option value="3">Within 3 km</option>
+        <option value="5">Within 5 km</option>
+        <option value="10">Within 10 km</option>
+        <option value="20">Within 20 km</option>
+      </select>
+    </label>
+    <button type="button" class="outline" hidden>Use my location for nearby reports</button>
+    <p class="muted small" role="status"></p>
+  </div>
+  <!-- END SECTION 02 — Nearby distance options -->
+
+  <!-- SECTION 03 — Report status options -->
+  <div class="feed-filter-options" data-report-status-options hidden>
+    <label>
+      Report status
+      <select id="report-filter">
+        <option value="all">All reports</option>
+        <option>Reported</option>
+        <option>Under review</option>
+        <option>Verified</option>
+        <option>Scheduled</option>
+        <option>In progress</option>
+        <option>Resolved</option>
+      </select>
+    </label>
+  </div>
+  <!-- END SECTION 03 — Report status options -->
+</div>

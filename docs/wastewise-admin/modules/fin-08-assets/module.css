@@ -1,0 +1,5 @@
+/* SECTION 01 — Asset Management table width */
+.module-fin-08 {
+  --table-min-width: 96rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Asset Management table width */

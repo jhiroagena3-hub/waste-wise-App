@@ -1,0 +1,9 @@
+/* SECTION 01 — Funding card width */
+#funding {
+  --content-card-width: 820px; /* Maximum width of the campaign and pledge card */
+}
+
+:where(#funding) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Funding card width */

@@ -1,0 +1,5 @@
+/* SECTION 01 — Transactions table width */
+.module-fin-02 {
+  --table-min-width: 91rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Transactions table width */

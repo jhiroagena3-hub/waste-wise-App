@@ -1,0 +1,37 @@
+<!-- SECTION 01 — Shared record list and filters -->
+<section class="panel record-panel">
+  <div class="panel-header">
+    <h2 data-view-title>Records</h2>
+    <p class="filter-feedback" role="status" data-table-feedback></p>
+  </div>
+  <div class="view-switcher" aria-label="Record views" data-view-switcher hidden></div>
+  <div class="record-controls">
+    <form class="filters record-search" data-table-filters>
+      <label class="search-label">Search <span data-icon="search" aria-hidden="true"></span><input type="search" name="search" placeholder="Search records"></label>
+      <label hidden>Status <select name="status"></select></label>
+      <button class="button" type="button" data-clear>Clear filters</button>
+    </form>
+    <form class="filters table-period" data-table-period hidden>
+      <label>From <input type="date" name="startDate"></label>
+      <label>To <input type="date" name="endDate"></label>
+      <button class="button button-primary" type="submit">Apply dates</button>
+      <button class="button" type="button" data-period-clear>Clear dates</button>
+      <p class="filter-feedback sr-only" data-period-feedback role="status"></p>
+    </form>
+  </div>
+  <!-- END SECTION 01 — Shared record list and filters -->
+
+  <!-- SECTION 02 — Scrollable table and page controls -->
+  <div class="table-wrap record-region" role="region" aria-label="Financial records" tabindex="0" data-table-region></div>
+  <div class="pagination" data-pagination hidden>
+    <p class="filter-feedback" data-page-info aria-live="polite"></p>
+    <div>
+      <label class="page-size">Rows per page
+        <select data-page-size><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option></select>
+      </label>
+      <button type="button" class="button" data-page-previous>Previous</button>
+      <button type="button" class="button" data-page-next>Next</button>
+    </div>
+  </div>
+  <!-- END SECTION 02 — Scrollable table and page controls -->
+</section>

@@ -1,0 +1,56 @@
+/* SECTION 01 — Compact progress toggle */
+.report-progress {
+  margin: 0 0 10px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.report-progress summary {
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.report-progress [data-progress-current] {
+  font-weight: normal;
+}
+/* END SECTION 01 — Compact progress toggle */
+
+/* SECTION 02 — Stages and recorded history */
+.report-progress-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0;
+  margin: 8px 0;
+  list-style: none;
+}
+
+.report-progress-stages li {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.report-progress-stages [aria-current="step"] {
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+.report-progress-history {
+  padding-inline-start: 16px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.report-progress-history li + li {
+  margin-top: 6px;
+}
+
+.report-progress-history:empty {
+  display: none;
+}
+/* END SECTION 02 — Stages and recorded history */

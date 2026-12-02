@@ -1,0 +1,288 @@
+/* SECTION 01 — Compact composer settings and trigger */
+:where(#feed) .compact-composer {
+  --composer-height: 76px; /* Minimum height of the card on the feed */
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--composer-height);
+  padding: 12px 16px;
+}
+
+:where(#feed) .compact-composer-trigger {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  text-align: left;
+}
+
+:where(#feed) .compact-composer-trigger:hover {
+  background: var(--green-light);
+  color: var(--green);
+}
+/* END SECTION 01 — Compact composer settings and trigger */
+
+/* SECTION 02 — Dialog size and scrolling */
+html.report-dialog-open {
+  overflow: hidden;
+}
+
+:where(#feed) .report-dialog {
+  --report-dialog-width: 600px; /* Maximum desktop width */
+  --report-dialog-gap: 14px; /* Space between form sections */
+
+  width: min(var(--report-dialog-width), calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+}
+
+:where(#feed) .report-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+:where(#feed) .report-dialog::backdrop {
+  background: #20342a80;
+}
+
+:where(#feed) .report-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(#feed) .report-dialog-form {
+  display: grid;
+  align-content: start;
+  gap: var(--report-dialog-gap);
+  min-height: 0;
+  padding: 16px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* END SECTION 02 — Dialog size and scrolling */
+
+/* SECTION 03 — Report fields and photo */
+:where(#feed) .report-dialog-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+:where(#feed) .report-dialog-profile small {
+  display: block;
+}
+
+:where(#feed) .report-description label {
+  color: var(--text);
+  font-size: 14px;
+}
+
+:where(#feed) .report-description textarea {
+  display: block;
+  margin-top: 6px;
+}
+
+:where(#feed) .report-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+:where(#feed) .report-attachment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+
+/* END SECTION 03 — Report fields and photo */
+
+/* SECTION 04 — Publish and discard actions */
+:where(#feed) .report-dialog-actions {
+  display: grid;
+  gap: 8px;
+}
+
+:where(#feed) .report-form-message {
+  color: #8c3037;
+  font-size: 13px;
+}
+
+:where(#feed) .report-form-message:empty {
+  margin-top: calc(-1 * var(--report-dialog-gap));
+}
+
+:where(#feed) .report-discard-button {
+  justify-self: center;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+}
+/* END SECTION 04 — Publish and discard actions */
+
+/* SECTION 05 — Phone layout */
+@media (max-width: 650px) {
+  :where(#feed) .report-dialog {
+    width: calc(100% - 12px);
+    height: calc(100vh - 12px);
+    height: calc(100dvh - 12px);
+    max-height: none;
+  }
+
+  :where(#feed) .report-dialog-header,
+  :where(#feed) .report-dialog-form {
+    padding-inline: 14px;
+  }
+
+  :where(#feed) .report-form-fields {
+    grid-template-columns: 1fr;
+  }
+}
+/* END SECTION 05 — Phone layout */
+
+/* SECTION 06 — Compact report and location dialogs */
+:where(#feed) #report-dialog {
+  --report-dialog-gap: 8px;
+}
+
+:where(#feed) #report-form {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+:where(#feed) #report-dialog,
+:where(#feed) #waste-location-dialog,
+:where(#feed) #report-photo-dialog {
+  height: auto;
+  max-height: calc(100vh - 12px);
+  max-height: calc(100dvh - 12px);
+}
+
+:where(#feed) #waste-location-dialog[open] {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+:where(#feed) #report-dialog .report-dialog-form,
+:where(#feed) #waste-location-dialog .report-dialog-form {
+  padding-block: 8px;
+}
+
+:where(#feed) .report-dialog-footer {
+  display: grid;
+  gap: 4px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+:where(#feed) #report-dialog .report-dialog-actions {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+:where(#feed) #report-dialog .report-form-message:empty {
+  display: none;
+}
+
+:where(#feed) .report-location-summary,
+:where(#feed) .report-photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .report-location-summary [data-location-summary] {
+  flex: 1 1 110px;
+}
+
+:where(#feed) .location-selector .location-map {
+  height: clamp(160px, 38dvh, 290px);
+}
+
+:where(#feed) .location-selector .location-help {
+  margin-block: 0;
+}
+
+:where(#feed) .location-selector [aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border: 2px solid var(--line);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: location-spin 800ms linear infinite;
+}
+
+@keyframes location-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(#feed) .location-selector [aria-busy="true"]::before {
+    animation: none;
+  }
+}
+/* END SECTION 06 — Compact report and location dialogs */
+
+/* SECTION 07 — Compact thumbnail and full-photo viewer */
+:where(#feed) .report-photo-details {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+:where(#feed) [data-report-requirements]:empty {
+  display: none;
+}
+
+:where(#feed) #report-form button[type="submit"]:disabled {
+  background: var(--green-light);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+:where(#feed) [data-photo-open] {
+  display: grid;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+
+:where(#feed) #photo-preview {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+:where(#feed) [data-photo-full] {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+/* END SECTION 07 — Compact thumbnail and full-photo viewer */

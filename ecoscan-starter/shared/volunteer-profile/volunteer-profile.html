@@ -1,0 +1,70 @@
+<section class="page" id="volunteer-profile" hidden>
+  <!-- SECTION 01 — Profile heading and public-facing fields -->
+  <div class="page-heading">
+    <div><h1>My Profile</h1><p>This profile is local to this browser.</p></div>
+    <button class="outline" type="button" data-page="feed">Back to feed</button>
+  </div>
+  <div class="panel volunteer-profile-card">
+    <div class="volunteer-profile-heading">
+      <span class="avatar green" data-profile-avatar></span>
+      <div><h2 data-profile-name>Guest</h2><p class="muted small" data-profile-joined hidden></p></div>
+    </div>
+    <p class="muted" data-profile-bio hidden></p>
+    <details class="profile-edit">
+      <summary>Edit profile</summary>
+      <form id="local-profile-form">
+        <label>Display name <input name="displayName" required maxlength="60"></label>
+        <label>Biography (optional) <textarea name="bio" maxlength="300"></textarea></label>
+        <label>Profile picture (optional, up to 1 MB) <input type="file" name="picture" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+        <label class="profile-remove-picture"><input type="checkbox" name="removePicture"> Remove current picture</label>
+        <button type="submit" class="primary">Save profile</button>
+        <p class="muted small" data-profile-feedback role="status"></p>
+      </form>
+    </details>
+  </div>
+  <!-- END SECTION 01 — Profile heading and public-facing fields -->
+
+  <!-- SECTION 02 — Contributions and activity shortcuts -->
+  <div class="panel volunteer-profile-card">
+    <h2>Community participation</h2>
+    <dl class="volunteer-stats">
+      <div><dt>Submitted waste reports</dt><dd data-volunteer-stat="submitted">0</dd></div>
+      <div><dt>Resolved reports</dt><dd data-volunteer-stat="resolved">0</dd></div>
+      <div><dt>Active cleanup registrations</dt><dd data-volunteer-stat="registered">0</dd></div>
+      <div><dt>Confirmed cleanup attendance</dt><dd data-volunteer-stat="attendance">No verified records</dd></div>
+      <div><dt>Verified volunteer hours</dt><dd data-volunteer-stat="hours">No verified records</dd></div>
+    </dl>
+    <div class="personal-post-actions">
+      <button class="outline" type="button" data-volunteer-action="reports">My Reports</button>
+      <button class="outline" type="button" data-page="saved-posts">Saved Posts</button>
+      <button class="outline" type="button" data-volunteer-action="following">Following Reports</button>
+      <button class="outline" type="button" data-volunteer-action="cleanups">My Cleanup Activities</button>
+      <button class="outline" type="button" data-volunteer-action="history">Participation History</button>
+    </div>
+  </div>
+  <!-- END SECTION 02 — Contributions and activity shortcuts -->
+</section>
+
+<section class="page" id="volunteer-activities" hidden>
+  <!-- SECTION 03 — Following, cleanup activity, and participation history -->
+  <div class="page-heading">
+    <div><h1>My Volunteer Activities</h1><p>Activity recorded on this browser.</p></div>
+    <button class="outline" type="button" data-page="volunteer-profile">Back to profile</button>
+  </div>
+  <div class="panel volunteer-profile-card">
+    <h2 id="volunteer-following-heading" tabindex="-1">Following Reports</h2>
+    <div class="personal-post-list" data-volunteer-following></div>
+  </div>
+  <div class="panel volunteer-profile-card">
+    <h2 id="volunteer-cleanups-heading" tabindex="-1">My Cleanup Activities</h2>
+    <p data-volunteer-registration></p>
+    <button class="outline" type="button" data-page="cleanups">Open Community Cleanups</button>
+  </div>
+  <div class="panel volunteer-profile-card">
+    <h2 id="volunteer-history-heading" tabindex="-1">Participation History</h2>
+    <ul data-volunteer-history></ul>
+    <ul data-volunteer-achievements aria-label="Verified volunteer achievements" hidden></ul>
+    <p class="muted small">A registration does not confirm attendance. Verified achievements and hours can appear here when records are available.</p>
+  </div>
+  <!-- END SECTION 03 — Following, cleanup activity, and participation history -->
+</section>

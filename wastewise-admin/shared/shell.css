@@ -1,0 +1,92 @@
+/* SECTION 01 — Fixed workspace frame */
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template: var(--header-height) minmax(0, 1fr) / var(--sidebar-width) minmax(0, 1fr);
+}
+.workspace-header {
+  position: relative;
+  z-index: 6;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; letter-spacing: -.025em; white-space: nowrap; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; color: #fff; background: var(--accent); }
+.brand-mark .ui-icon { width: 21px; height: 21px; }
+.brand-subtitle { font-size: .9rem; letter-spacing: 0; color: var(--muted); border-left: 1px solid var(--line); padding-left: 9px; margin-left: 2px; }
+.header-actions { display: flex; align-items: center; gap: 9px; margin-inline-start: auto; }
+.workspace-sidebar { min-height: 0; overflow: auto; background: var(--sidebar); border-right: 1px solid var(--line); padding: 14px 12px; }
+.workspace-main { min-height: 0; min-width: 0; overflow: auto; overscroll-behavior-y: contain; }
+.workspace-content { max-width: var(--content-width); margin: auto; padding: 14px 22px 34px; }
+.workspace-header .nav-toggle { display: none; }
+/* END SECTION 01 — Fixed workspace frame */
+
+/* SECTION 02 — Sidebar navigation and breadcrumbs */
+.nav-section { margin-bottom: 14px; }
+.nav-heading, .finance-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  font-weight: 660;
+}
+.nav-heading { padding: 5px 8px 8px; }
+.nav-link, .finance-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 31px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #39463e;
+}
+.nav-link:hover, .finance-toggle:hover { background: var(--hover); }
+.nav-link[aria-current="page"], .finance-toggle.is-active { background: var(--accent-light); color: var(--accent); font-weight: 640; }
+.finance-toggle .chevron { margin-inline-start: auto; }
+.finance-links { margin: 4px 1px 8px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
+.finance-section:not([open]) > .finance-links { display: none; }
+.finance-group-title { margin: 9px 0 3px; padding-inline: 5px; font-size: .72rem; line-height: 1.25; }
+.finance-link { min-height: 26px; font-size: .86rem; padding: 4px 6px; }
+.breadcrumb { margin-bottom: 10px; color: var(--muted); font-size: .85rem; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 9px; margin: 0; padding: 0; list-style: none; }
+.breadcrumb li + li::before { content: "/"; margin-inline-end: 9px; color: #89958e; }
+.breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+.breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 550; }
+.portal-placeholder { padding: 16px; }
+.portal-placeholder p { margin: 5px 0 12px; color: var(--muted); }
+.portal-placeholder .button { width: fit-content; }
+/* END SECTION 02 — Sidebar navigation and breadcrumbs */
+
+/* SECTION 03 — Tablet drawer and phone header */
+@media (max-width: 1020px) {
+  body { grid-template: var(--header-height) minmax(0, 1fr) / minmax(0, 1fr); }
+  .workspace-header .nav-toggle { display: inline-flex; }
+  .workspace-sidebar { display: none; position: fixed; z-index: 5; inset: var(--header-height) auto 0 0; width: min(270px, 86vw); }
+  .workspace-sidebar.is-open { display: block; }
+  .nav-backdrop { position: fixed; z-index: 4; inset: var(--header-height) 0 0; background: #18292055; padding: 0; border: 0; }
+}
+@media (max-width: 575px) {
+  .workspace-header { padding-inline: 10px; gap: 8px; }
+  .workspace-content { padding: 12px 12px 27px; }
+  .header-actions { gap: 3px; }
+  .brand { gap: 5px; }
+  .brand-subtitle, .profile-name, .demo-full-label { display: none; }
+  .profile-menu .menu-trigger { padding: 3px; }
+}
+@media (max-width: 350px) {
+  .brand strong { font-size: .92rem; }
+  .brand-mark { width: 26px; height: 26px; }
+  .demo-trigger { gap: 5px; padding-inline: 6px; }
+}
+/* END SECTION 03 — Tablet drawer and phone header */

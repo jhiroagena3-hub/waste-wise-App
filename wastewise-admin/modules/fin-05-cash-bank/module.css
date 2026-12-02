@@ -1,0 +1,5 @@
+/* SECTION 01 — Cash and Bank Accounts table width */
+.module-fin-05 {
+  --table-min-width: 64rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Cash and Bank Accounts table width */

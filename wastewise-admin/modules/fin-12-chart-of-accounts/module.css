@@ -1,0 +1,5 @@
+/* SECTION 01 — Chart of Accounts table width */
+.module-fin-12 {
+  --table-min-width: 50rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Chart of Accounts table width */

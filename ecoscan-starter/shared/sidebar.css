@@ -1,0 +1,52 @@
+/* SECTION 01 — Sidebar and message */
+.sidebar {
+  padding:32px 20px;
+  min-height:calc(100vh - var(--header-height));
+  border-right:1px solid var(--line);
+}
+
+.sidebar-note {
+  border-top:1px solid var(--line);
+  padding:25px 12px;
+  margin-top:8px;
+  color:var(--green);
+}
+.sidebar-note p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+}
+/* END SECTION 01 — Sidebar and message */
+
+/* SECTION 02 — Sidebar on phones */
+@media (max-width: 650px) {
+  .sidebar {
+    min-height:0;
+    padding:9px 12px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    background:white;
+  }
+
+  .sidebar > .nav-label, .sidebar-note {
+    display: none;
+  }
+}
+/* END SECTION 02 — Sidebar on phones */
+
+/* SECTION 03 — Admin workspace link */
+.sidebar-admin-link {
+  display:block;
+  margin-top:10px;
+  padding:6px 10px;
+  text-align:center;
+}
+
+@media (max-width: 650px) {
+  .sidebar-admin-link {
+    width:fit-content;
+    margin-top:5px;
+    font-size:12px;
+  }
+}
+/* END SECTION 03 — Admin workspace link */

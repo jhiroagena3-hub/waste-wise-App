@@ -1,0 +1,47 @@
+/* SECTION 01 — Recovery card width */
+#impact {
+  --content-card-width: 820px; /* Maximum width of the recovery progress card */
+}
+
+:where(#impact) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Recovery card width */
+
+/* SECTION 02 — Impact statistics grid */
+:where(#impact) .stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+
+:where(#impact) .stats strong {
+  display:block;
+  font-size:28px;
+  margin-top:8px;
+}
+/* END SECTION 02 — Impact statistics grid */
+
+/* SECTION 03 — Recovery progress bar */
+:where(#impact) .progress {
+  height:12px;
+  background:var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  margin-top:16px;
+}
+:where(#impact) .progress span {
+  display:block;
+  background:var(--green);
+  height:100%;
+}
+/* END SECTION 03 — Recovery progress bar */
+
+/* SECTION 04 — Statistics on phones */
+@media (max-width: 650px) {
+  :where(#impact) .stats {
+    grid-template-columns:1fr;
+  }
+}
+/* END SECTION 04 — Statistics on phones */

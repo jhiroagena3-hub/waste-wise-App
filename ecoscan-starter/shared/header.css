@@ -1,0 +1,65 @@
+/* SECTION 01 — Header and profile */
+.topbar {
+  height:var(--header-height);
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  padding:0 32px;
+  gap:24px;
+}
+.brand {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
+  line-height:1.1;
+}
+.brand small,.profile small {
+  display:block;
+  font-size:10px;
+  letter-spacing:.4px;
+  font-weight:400;
+  margin-top:3px;
+}
+.brand-mark {
+  display:grid;
+  place-items:center;
+  background:var(--green);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  font-size:24px;
+}
+.demo-label {
+  margin-left:auto;
+  font-size:10px;
+  letter-spacing:1.3px;
+  color:var(--muted);
+}
+.profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:bold;
+}
+/* END SECTION 01 — Header and profile */
+
+/* SECTION 02 — Header on phones */
+@media (max-width: 650px) {
+  .topbar {
+    height:65px;
+    padding:0 16px;
+    gap:12px;
+  }
+  .demo-label {
+    display:none;
+  }
+  .profile {
+    margin-left:auto;
+  }
+}
+/* END SECTION 02 — Header on phones */

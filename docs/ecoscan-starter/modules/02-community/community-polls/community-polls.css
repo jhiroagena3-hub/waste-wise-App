@@ -1,0 +1,52 @@
+/* SECTION 01 — Compact poll controls and results */
+.community-poll {
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.community-poll h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.community-poll fieldset {
+  min-width: 0;
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+}
+
+.poll-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+}
+
+.poll-options input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.poll-results {
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poll-results meter {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--green);
+}
+
+.community-poll [data-poll-selection]:empty,
+.community-poll [data-poll-feedback]:empty {
+  display: none;
+}
+/* END SECTION 01 — Compact poll controls and results */

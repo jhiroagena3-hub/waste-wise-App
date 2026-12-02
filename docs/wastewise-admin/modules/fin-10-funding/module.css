@@ -1,0 +1,5 @@
+/* SECTION 01 — Funding and Sponsorships table width */
+.module-fin-10 {
+  --table-min-width: 90rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Funding and Sponsorships table width */

@@ -1,0 +1,50 @@
+/* SECTION 01 — My Reports dialog scroll lock */
+html:has(.my-reports-dialog[open]) {
+  overflow: hidden;
+}
+/* END SECTION 01 — My Reports dialog scroll lock */
+
+/* SECTION 02 — Totals, filters, and report rows */
+.my-reports-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.my-reports-totals div {
+  flex: 1 1 110px;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--green-light);
+}
+
+.my-reports-totals dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.my-reports-filter {
+  justify-self: start;
+}
+
+.my-reports-list {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.my-reports-list article {
+  padding: 12px;
+}
+
+.my-reports-list article > * + * {
+  margin-top: 8px;
+}
+
+:where(#feed) .post:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+/* END SECTION 02 — Totals, filters, and report rows */

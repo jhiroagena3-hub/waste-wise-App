@@ -1,0 +1,35 @@
+/* SECTION 01 — Shared styles */
+@import url("shared/global.css");
+@import url("shared/header.css");
+@import url("shared/sidebar.css");
+@import url("shared/navigation.css");
+@import url("shared/location/location.css");
+@import url("shared/camera/camera.css");
+@import url("shared/volunteer-profile/volunteer-profile.css");
+@import url("shared/notifications/notifications.css");
+@import url("shared/personal-navigation/personal-navigation.css");
+/* END SECTION 01 — Shared styles */
+
+/* SECTION 02 — Module styles */
+@import url("modules/01-dashboard/dashboard.css");
+@import url("modules/02-community/community.css");
+@import url("modules/02-community/community-composer.css");
+@import url("modules/02-community/community-feed-filters.css");
+@import url("modules/02-community/post-card/post-card.css");
+@import url("modules/02-community/saved-posts/saved-posts.css");
+@import url("modules/02-community/community-polls/community-polls.css");
+@import url("modules/02-community/report-tracking/report-tracking.css");
+@import url("modules/02-community/follow-reports/follow-reports.css");
+@import url("modules/02-community/my-reports/my-reports.css");
+@import url("modules/02-community/duplicate-detection/duplicate-warning.css");
+@import url("modules/03-machines/machines.css");
+@import url("modules/04-locator/locator.css");
+@import url("modules/05-updates/updates.css");
+@import url("modules/06-funding/funding.css");
+@import url("modules/07-cleanups/cleanups.css");
+@import url("modules/08-impact/impact.css");
+/* END SECTION 02 — Module styles */
+
+/* SECTION 03 — Community content */
+@import url("modules/02-community/community-content/content.css");
+/* END SECTION 03 — Community content */

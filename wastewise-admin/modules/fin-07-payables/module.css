@@ -1,0 +1,5 @@
+/* SECTION 01 — Accounts Payable table width */
+.module-fin-07 {
+  --table-min-width: 83rem; /* At narrower widths the table scrolls within its panel. */
+}
+/* END SECTION 01 — Accounts Payable table width */

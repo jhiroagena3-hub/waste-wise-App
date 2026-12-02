@@ -1,0 +1,43 @@
+<dialog class="location-component location-viewer" data-report-location-viewer aria-labelledby="report-location-title">
+  <!-- SECTION 01 — Report details and viewer controls -->
+  <div class="location-viewer-heading">
+    <h2 id="report-location-title">Waste report location</h2>
+    <div class="location-buttons">
+      <button type="button" class="outline" data-location-fullscreen disabled>Fullscreen map</button>
+      <form method="dialog">
+        <button class="outline" autofocus>Close</button>
+      </form>
+    </div>
+  </div>
+  <div class="location-viewer-details">
+    <p class="location-viewer-place" data-location-viewer-place hidden></p>
+    <dl class="location-viewer-facts">
+      <div>
+        <dt>Category</dt>
+        <dd class="tag" data-location-viewer-category></dd>
+      </div>
+      <div>
+        <dt data-location-status-label>Resolution status</dt>
+        <dd class="tag" data-location-viewer-status></dd>
+      </div>
+    </dl>
+  </div>
+  <!-- END SECTION 01 — Report details and viewer controls -->
+
+  <!-- SECTION 02 — Map and map feedback -->
+  <p class="location-help" role="status" data-location-map-status hidden></p>
+  <div class="location-map" role="region" aria-label="Map of the selected location" data-location-map hidden></div>
+  <!-- END SECTION 02 — Map and map feedback -->
+
+  <!-- SECTION 03 — Coordinates and navigation links -->
+  <div class="location-viewer-actions">
+    <p><strong>GPS coordinates</strong> <span data-location-viewer-coordinates></span></p>
+    <div class="location-buttons">
+      <button type="button" class="outline" data-location-copy>Copy Coordinates</button>
+      <a class="primary" data-location-directions target="_blank" rel="noopener noreferrer">Get Directions</a>
+      <a class="outline" data-location-google-map target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+    </div>
+    <p class="location-help" role="status" data-location-copy-status></p>
+  </div>
+  <!-- END SECTION 03 — Coordinates and navigation links -->
+</dialog>

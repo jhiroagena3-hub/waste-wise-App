@@ -1,0 +1,159 @@
+/* SECTION 01 — Author Information */
+:where(#feed) .post {
+  margin-bottom: 14px;
+}
+
+:where(#feed) .post-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+:where(#feed) .post-author {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 11px;
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .post-author small {
+  display: block;
+}
+/* END SECTION 01 — Author Information */
+
+/* SECTION 02 — Content Identification */
+:where(#feed) .post-identification {
+  flex-shrink: 0;
+  max-width: 45%;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+:where(#feed) .post-identification .tag {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .post .tag.reported {
+  background: #fff0d8;
+  color: #835e25;
+}
+
+:where(#feed) .post .tag.review {
+  background: #e6eef8;
+  color: #365d88;
+}
+/* END SECTION 02 — Content Identification */
+
+/* SECTION 03 — Main Content */
+:where(#feed) .post-content {
+  --post-photo-height: 340px; /* Maximum displayed height of each photo */
+
+  margin: 16px 0 11px;
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .post-text {
+  white-space: pre-wrap;
+}
+
+:where(#feed) .post-attachments {
+  display: grid;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+:where(#feed) .post-attachments .photo {
+  width: 100%;
+  max-height: var(--post-photo-height);
+  object-fit: contain;
+  border-radius: 9px;
+  background: #edf0e9;
+}
+/* END SECTION 03 — Main Content */
+
+/* SECTION 04 — Content-Specific Information */
+:where(#feed) .post-location {
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .post-view-location {
+  margin-bottom: 12px;
+}
+/* END SECTION 04 — Content-Specific Information */
+
+/* SECTION 05 — Engagement Statistics */
+:where(#feed) .post-statistics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+/* END SECTION 05 — Engagement Statistics */
+
+/* SECTION 06 — Post Interactions */
+:where(#feed) .post-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+:where(#feed) .post-actions button {
+  flex: 1;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+:where(#feed) .post-actions button:hover,
+:where(#feed) .post-actions button.selected {
+  background: var(--green-light);
+  color: var(--green);
+}
+/* END SECTION 06 — Post Interactions */
+
+/* SECTION 07 — Comments */
+:where(#feed) .comments {
+  margin-top: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+:where(#feed) .comments p {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+:where(#feed) .comment-form {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 650px) {
+  :where(#feed) .comment-form {
+    flex-wrap: wrap;
+  }
+
+  :where(#feed) .comment-form input {
+    flex: 1;
+    min-width: 100px;
+  }
+}
+/* END SECTION 07 — Comments */

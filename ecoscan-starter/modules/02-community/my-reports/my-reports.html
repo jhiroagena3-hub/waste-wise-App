@@ -1,0 +1,32 @@
+<dialog class="report-dialog my-reports-dialog" id="my-reports-dialog" aria-labelledby="my-reports-title">
+  <!-- SECTION 01 — My Reports heading -->
+  <div class="report-dialog-header">
+    <h2 id="my-reports-title">My Reports</h2>
+    <form method="dialog"><button class="outline" autofocus>Close</button></form>
+  </div>
+  <!-- END SECTION 01 — My Reports heading -->
+
+  <div class="report-dialog-form">
+    <!-- SECTION 02 — Local ownership, totals, and filter -->
+    <p class="muted small">Reports submitted by this browser profile. Earlier reports without a local profile ID are excluded.</p>
+    <dl class="my-reports-totals">
+      <div><dt>Total submitted</dt><dd data-my-total>0</dd></div>
+      <div><dt>Ongoing</dt><dd data-my-ongoing>0</dd></div>
+      <div><dt>Resolved</dt><dd data-my-resolved>0</dd></div>
+    </dl>
+    <label class="my-reports-filter">
+      Filter my reports
+      <select>
+        <option value="all">All reports</option>
+        <option value="pending">Pending</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </label>
+    <!-- END SECTION 02 — Local ownership, totals, and filter -->
+
+    <!-- SECTION 03 — Results and empty state -->
+    <div class="my-reports-list" data-my-reports-list aria-live="polite"></div>
+    <!-- END SECTION 03 — Results and empty state -->
+  </div>
+</dialog>

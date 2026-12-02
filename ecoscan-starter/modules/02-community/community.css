@@ -1,0 +1,169 @@
+/* SECTION 01 — Feed layout settings */
+#feed {
+  --feed-info-width: 265px;  /* Width of the information cards beside reports */
+  --feed-gap: 22px;          /* Space between the feed and information cards */
+  --report-photo-height: 340px; /* Maximum preview and report photo height */
+}
+
+:where(#feed) .feed-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--feed-info-width);
+  gap:var(--feed-gap);
+  align-items:start;
+}
+:where(#feed) .feed-main {
+  min-width:0;
+}
+/* END SECTION 01 — Feed layout settings */
+
+/* SECTION 02 — Photo preview in the reporting popup */
+:where(#feed) .report-dialog .photo {
+  width:100%;
+  max-height:var(--report-photo-height);
+  object-fit:contain;
+  border-radius:9px;
+  background:#edf0e9;
+}
+/* END SECTION 02 — Photo preview in the reporting popup */
+
+/* SECTION 03 — Community information cards */
+:where(#feed) .side-card {
+  margin-bottom:15px;
+}
+/* Keep both report buttons on one row when the card has room. */
+:where(#feed) .community-action-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+:where(#feed) .community-action-buttons button {
+  padding:6px 8px;
+}
+:where(#feed) .side-card p:not(.eyebrow) {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:14px;
+}
+:where(#feed) .steps {
+  display:grid;
+  gap:12px;
+  font-size:13px;
+}
+:where(#feed) .steps span {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+:where(#feed) .steps i {
+  font-style:normal;
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:var(--green-light);
+  color:var(--green);
+  font-weight:bold;
+}
+/* END SECTION 03 — Community information cards */
+
+/* SECTION 04 — Responsive fallback and stacked information cards */
+/* Keep both media-query cutoffs in sync with Section 05. On a narrow or
+   short screen, the whole page scrolls and the information cards follow the posts. */
+@media (width <= 1100px), (height < 720px) {
+  :where(#feed) .feed-layout {
+    grid-template-columns:minmax(0,1fr);
+  }
+  :where(#feed) .feed-side {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  :where(#feed) .feed-side .small {
+    grid-column:1/-1;
+  }
+}
+
+@media (max-width: 650px) {
+  :where(#feed) .feed-side {
+    grid-template-columns:1fr;
+  }
+
+  :where(#feed) .feed-side .small {
+    grid-column:auto;
+  }
+}
+/* END SECTION 04 — Responsive fallback and stacked information cards */
+
+/* SECTION 05 — Desktop feed-only scrolling */
+/* Desktop mode needs enough width for three columns and height for the menus.
+   Keep these two cutoffs in sync with the fallback in Section 04. */
+@media (width > 1100px) and (height >= 720px) {
+  body:has(#feed:not([hidden])) {
+    /* The header keeps its normal height. The workspace fills the remaining row. */
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body:has(#feed:not([hidden])) > .topbar {
+    /* The header stays in the first row, above the feed and its open menus. */
+    position: relative;
+    z-index: 5;
+  }
+
+  .layout:has(#feed:not([hidden])) {
+    width: 100%;
+    min-height: 0;
+    margin-block: 0;
+  }
+
+  .layout:has(#feed:not([hidden])) > .sidebar {
+    /* The left menu stays in its own grid column outside the scroll area. */
+    min-height: 0;
+  }
+
+  .layout > main:has(#feed:not([hidden])) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  #feed {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .layout > main:has(#feed:not([hidden])) > footer {
+    margin-top: 12px;
+  }
+
+  :where(#feed) .feed-layout {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  :where(#feed) .feed-main {
+    /* Only this column scrolls. Leave room for a scrollbar and focus outlines. */
+    position: relative; /* Keep the posts' hidden accessibility labels inside this column. */
+    align-self: stretch;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    padding: 5px;
+    scroll-padding-top: 5px;
+  }
+
+  :where(#feed) .feed-main:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+  }
+
+  :where(#feed) .feed-side {
+    /* The right cards stay at the top of their own column beside the feed. */
+    align-self: start;
+  }
+}
+/* END SECTION 05 — Desktop feed-only scrolling */

@@ -1,0 +1,23 @@
+/* SECTION 01 — Compact report links and following state */
+.report-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.report-card-actions .post-view-location {
+  margin-bottom: 0;
+}
+
+.report-follow-button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.report-follow-button[aria-pressed="true"] {
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+/* END SECTION 01 — Compact report links and following state */

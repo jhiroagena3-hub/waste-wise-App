@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- SECTION 01 — Page setup -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wastewise Admin</title>
+  <link rel="stylesheet" href="./shared/workspace.css">
+  <script type="module" src="./shared/workspace.js"></script>
+  <!-- END SECTION 01 — Page setup -->
+</head>
+<body>
+  <!-- SECTION 02 — Header and workspace menus -->
+  <header class="workspace-header">
+    <button type="button" class="icon-button nav-toggle" id="finance-nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="finance-sidebar" data-icon="menu"></button>
+    <a class="brand" href="#overview" aria-label="Wastewise Admin overview">
+      <span class="brand-mark" data-icon="leaf" aria-hidden="true"></span>
+      <strong>Wastewise</strong>
+      <span class="brand-subtitle">Admin</span>
+    </a>
+    <div class="header-actions" data-header-menus>
+      <details class="header-menu demo-menu" data-demo-controls>
+        <summary class="menu-trigger demo-trigger">
+          <span class="demo-dot" aria-hidden="true"></span>
+          <span>Demo<span class="demo-full-label"> Workspace</span></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="dropdown demo-dropdown">
+          <p class="menu-title">Demo Workspace</p>
+          <p data-demo-message role="status"></p>
+          <button type="button" data-demo-load>Load Demo Data</button>
+          <button type="button" data-demo-reset>Reset Demo Data</button>
+          <button type="button" data-demo-clear>Clear Demo Data</button>
+          <div class="demo-integrity-section">
+            <p class="menu-title">Financial integrity</p>
+            <p data-integrity-summary role="status"></p>
+            <button type="button" data-demo-results disabled>View Validation Results</button>
+          </div>
+        </div>
+      </details>
+      <details class="header-menu profile-menu">
+        <summary class="menu-trigger" aria-label="Local preview profile and settings">
+          <span class="profile-avatar" data-icon="user" aria-hidden="true"></span>
+          <span class="profile-name">Local preview</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="dropdown profile-dropdown">
+          <a href="#settings" data-close-menu><span data-icon="settings" aria-hidden="true"></span>Settings</a>
+          <a class="return-link" href="../ecoscan-starter/index.html"><span data-icon="exit" aria-hidden="true"></span>Back to ECOScan</a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <!-- END SECTION 02 — Header and workspace menus -->
+
+  <!-- SECTION 03 — Sidebar and independently scrolling workspace -->
+  <button class="nav-backdrop" type="button" tabindex="-1" aria-label="Close navigation" hidden></button>
+  <aside class="workspace-sidebar" id="finance-sidebar">
+    <nav id="finance-nav" aria-label="Admin navigation"></nav>
+  </aside>
+  <main class="workspace-main" id="finance-main" tabindex="-1">
+    <div class="workspace-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol data-breadcrumb></ol></nav>
+      <p class="filter-feedback" style="margin-bottom: 10px"><strong>Unsecured demonstration environment.</strong> Use fictional data only.</p>
+      <p class="sr-only" data-demo-announcement role="status"></p>
+      <div id="finance-view" aria-busy="true"><p class="empty-state">Loading workspace…</p></div>
+    </div>
+  </main>
+  <!-- END SECTION 03 — Sidebar and independently scrolling workspace -->
+
+  <!-- SECTION 04 — Validation results dialog -->
+  <dialog class="validation-dialog" aria-labelledby="validation-title" data-validation-dialog>
+    <header>
+      <h2 id="validation-title">Financial integrity</h2>
+      <form method="dialog"><button class="button" type="submit">Close</button></form>
+    </header>
+    <p data-validation-summary></p>
+    <ul data-validation-list></ul>
+  </dialog>
+  <!-- END SECTION 04 — Validation results dialog -->
+</body>
+</html>

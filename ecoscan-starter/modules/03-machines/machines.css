@@ -1,0 +1,38 @@
+/* SECTION 01 — Inquiry card width */
+#machines {
+  --content-card-width: 820px; /* Maximum width of the inquiry card */
+}
+
+:where(#machines) .content-card {
+  max-width: var(--content-card-width);
+}
+/* END SECTION 01 — Inquiry card width */
+
+/* SECTION 02 — Machine catalog grid and cards */
+:where(#machines) .product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+
+:where(#machines) .product-icon {
+  font-size:24px;
+  font-weight:800;
+  color:var(--green);
+  background:var(--green-light);
+  border-radius:9px;
+  padding:15px;
+}
+:where(#machines) .product p {
+  color:var(--muted);
+}
+/* END SECTION 02 — Machine catalog grid and cards */
+
+/* SECTION 03 — Catalog on phones */
+@media (max-width: 650px) {
+  :where(#machines) .product-grid {
+    grid-template-columns:1fr;
+  }
+}
+/* END SECTION 03 — Catalog on phones */

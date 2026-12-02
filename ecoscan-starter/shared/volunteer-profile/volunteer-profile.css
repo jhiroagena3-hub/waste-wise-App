@@ -1,0 +1,78 @@
+/* SECTION 01 — Profile card, picture, and editing */
+.volunteer-profile-card {
+  max-width: 760px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.volunteer-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volunteer-profile-heading .avatar {
+  overflow: hidden;
+}
+
+.volunteer-profile-heading .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-edit {
+  margin-top: 10px;
+}
+
+.profile-edit summary {
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-edit form {
+  display: grid;
+  gap: 7px;
+  margin-top: 7px;
+  max-width: 440px;
+}
+
+.profile-edit form button {
+  justify-self: start;
+}
+
+.profile-remove-picture {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-remove-picture input {
+  width: auto;
+  margin: 0;
+}
+/* END SECTION 01 — Profile card, picture, and editing */
+
+/* SECTION 02 — Participation layout */
+.volunteer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 8px;
+}
+
+.volunteer-stats > div {
+  padding: 8px;
+  background: var(--green-light);
+  border-radius: 6px;
+}
+
+.volunteer-stats dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+#volunteer-activities .panel > button {
+  margin-top: 6px;
+}
+/* END SECTION 02 — Participation layout */
